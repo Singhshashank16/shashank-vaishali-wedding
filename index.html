@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ec">
+  <meta name="description" content="A wedding celebration. You are warmly invited.">
+  <title>Our Wedding | You're Invited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="monogram" href="#home" aria-label="Back to top" id="monogram">A <span>✦</span> R</a>
+    <a class="top-link" href="#rsvp">Kindly reply</a>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-image" role="img" aria-label="Soft, romantic wedding floral arrangement"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow" id="hero-eyebrow">WITH JOY IN OUR HEARTS</p>
+        <p class="small-caps">WE INVITE YOU TO CELEBRATE THE WEDDING OF</p>
+        <h1><span id="partner-one">Aarav</span><i>&</i><span id="partner-two">Riya</span></h1>
+        <div class="ornament">— ✧ —</div>
+        <p class="date-line" id="hero-date">12 · 12 · 2027</p>
+        <a class="text-button" href="#details">DISCOVER THE CELEBRATION <span>↓</span></a>
+      </div>
+      <div class="hero-note">A DAY TO REMEMBER <span>✦</span></div>
+    </section>
+
+    <section class="intro section reveal">
+      <p class="eyebrow">TO OUR DEAREST FAMILY & FRIENDS</p>
+      <h2>Some moments become<br><em>memories for a lifetime.</em></h2>
+      <p class="body-copy">With the love and blessings of our families, we would be delighted to have you with us as we begin our forever.</p>
+      <div class="ornament muted">✧</div>
+    </section>
+
+    <section class="details section" id="details">
+      <div class="details-photo reveal" role="img" aria-label="Elegant wedding tablescape"></div>
+      <div class="details-copy reveal">
+        <p class="eyebrow">THE CELEBRATION</p>
+        <h2>A gathering<br><em>of love.</em></h2>
+        <p class="body-copy">A little celebration, a lot of love, and the people who mean the most to us. We cannot wait to celebrate together.</p>
+        <div class="event-list" id="event-list">
+          <article class="event">
+            <span class="event-number">01</span>
+            <div><h3>Wedding Ceremony</h3><p>Saturday, 12 December · 6:00 PM</p><p class="venue">The Grand Venue · Mumbai</p></div>
+          </article>
+          <article class="event">
+            <span class="event-number">02</span>
+            <div><h3>Reception</h3><p>Saturday, 12 December · 8:00 PM</p><p class="venue">The Grand Venue · Mumbai</p></div>
+          </article>
+        </div>
+        <a class="text-button" id="map-link" href="#" target="_blank" rel="noreferrer">VIEW LOCATION ↗</a>
+      </div>
+    </section>
+
+    <section class="quote-section section reveal">
+      <p class="quote-mark">“</p>
+      <h2>It wouldn't be the same<br>without <em>you.</em></h2>
+      <p class="eyebrow">SAVE THE DATE · <span id="save-date">12 DECEMBER 2027</span></p>
+    </section>
+
+    <section class="rsvp section" id="rsvp">
+      <div class="rsvp-inner reveal">
+        <p class="eyebrow">KINDLY REPLY</p>
+        <h2>Will you join<br><em>our celebration?</em></h2>
+        <p class="body-copy">Please respond on behalf of your family by <span id="rsvp-deadline">1 November 2027</span>.</p>
+        <form id="rsvp-form">
+          <label for="invite-code">Your family invitation code</label>
+          <div class="code-row">
+            <input id="invite-code" name="code" type="text" autocomplete="off" placeholder="Enter your unique code" required>
+            <button type="button" class="outline-button" id="check-code">VERIFY</button>
+          </div>
+          <p class="field-hint">Your code is printed on your personal invitation.</p>
+          <div id="family-panel" class="family-panel" hidden>
+            <p class="family-greeting">Welcome, <strong id="family-name"></strong>.</p>
+            <label>Will your family be joining us?</label>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="attendance" value="Joyfully accepts" required> Joyfully accepts</label>
+              <label class="choice"><input type="radio" name="attendance" value="Regretfully declines" required> Regretfully declines</label>
+            </div>
+            <div id="guest-count-wrap">
+              <label for="guest-count">Number of guests attending</label>
+              <select id="guest-count" name="guest_count" required></select>
+              <p class="field-hint" id="guest-limit"></p>
+            </div>
+            <label for="events">Events you plan to attend</label>
+            <div class="choice-row stacked">
+              <label class="choice"><input type="checkbox" name="events" value="Wedding Ceremony"> Wedding Ceremony</label>
+              <label class="choice"><input type="checkbox" name="events" value="Reception"> Reception</label>
+            </div>
+            <label for="dietary">Dietary notes <span class="optional">(optional)</span></label>
+            <input id="dietary" name="dietary" type="text" maxlength="250" placeholder="Any dietary requirements?">
+            <label for="message">A note for the couple <span class="optional">(optional)</span></label>
+            <textarea id="message" name="message" rows="3" maxlength="500" placeholder="Send us your wishes..."></textarea>
+            <button class="submit-button" type="submit">SEND RSVP <span>→</span></button>
+          </div>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <iframe name="rsvp-target" id="rsvp-target" title="RSVP submission" class="hidden-frame"></iframe>
+        <p class="privacy-note">Your response is shared privately with the couple for wedding planning.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="monogram footer-mark" id="footer-mark">A <span>✦</span> R</p>
+    <p>WITH LOVE, <span id="footer-names">AARAV & RIYA</span></p>
+    <p class="copyright">MADE FOR A DAY THAT MEANS EVERYTHING</p>
+  </footer>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
