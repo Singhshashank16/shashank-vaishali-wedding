@@ -1,9 +1,7 @@
+
 /*
-  EDIT THIS FILE WITH YOUR WEDDING DETAILS.
-  Keep appsScriptUrl empty until your Apps Script web app is deployed.
+  Shashank & Vaishali Wedding Invitation
 */
-
-
 window.WEDDING_CONFIG = {
   partnerOne: "Shashank",
   partnerTwo: "Vaishali",
@@ -44,5 +42,6 @@ window.WEDDING_CONFIG = {
   ],
 
   mapUrl: "https://www.google.com/maps/search/?api=1&query=7+Vachan+Lawns+%26+Banquets+Jabalpur",
+
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbxHjHC9QAhRrMAcdJo9IIXu4TJBbrBV5LS7zu5mAZIZg9Ou5XN0WVy-7mtk7J5-3ec/exec"
 };
