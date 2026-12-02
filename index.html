@@ -84,6 +84,9 @@ input[type=radio],input[type=checkbox]{width:auto;accent-color:var(--ac)}
 /* CLOSE */
 #close{min-height:100svh;display:grid;place-items:center;text-align:center}
 .cd{display:flex;gap:12px;justify-content:center;margin:34px 0;flex-wrap:wrap}.cd div{min-width:80px;padding:14px 8px;border:1px solid var(--ac);border-radius:14px}.cd b{display:block;font:500 40px/1.1 var(--serif)}.cd span{font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.mus{position:fixed;left:18px;bottom:18px;z-index:30;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--ac);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer;transition:background-color 1.1s,color 1.1s,border-color 1.1s}
+.mus::after{content:"";position:absolute;left:11px;right:11px;top:50%;height:2px;background:currentColor;rotate:-45deg}.mus.on::after{display:none}
+.mus.on{animation:pulse 2.4s ease-out infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 55%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
 @media(max-width:640px){section{padding:100px 18px}.card{grid-template-columns:78px 1fr;padding:20px;gap:16px}.art{font-size:30px;border-radius:38px 38px 10px 10px}.fm{padding:24px 18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
@@ -91,6 +94,8 @@ input[type=radio],input[type=checkbox]{width:auto;accent-color:var(--ac)}
 <body data-t="hero">
 <div class="grain"></div>
 <svg width="0" height="0" style="position:absolute"><symbol id="chh" viewBox="0 0 100 120"><path fill-rule="evenodd" d="M8 60h84v10H8zM14 70h72v50H14zM34 120V88a16 16 0 0 1 32 0v32zM16 60a34 34 0 0 1 68 0zM49 26h2v-14h-2z"/></symbol></svg>
+<audio id="bgm" loop preload="metadata"></audio>
+<button class="mus" id="mus" type="button" aria-label="Play background music" title="Music on / off">♪</button>
 <nav class="nav"><a href="#hero" id="mono">S ✦ V</a><a href="#rsvp">RSVP</a></nav>
 
 <section id="hero" data-theme="hero">
@@ -202,6 +207,8 @@ const C={
   weather:"Days are usually warm and evenings pleasant in March. [Edit with the forecast closer to the date.]",
   stay:"[Add stay / hospitality details here.]",
   parking:"[Add parking / valet details here.]",
+  music:"music.mp3",        /* your music file, uploaded next to this page */
+  musicVolume:.45, musicAutostart:true,   /* starts softly on the visitor's first tap or key press */
   social:"",                 /* Instagram or WhatsApp group link */
   date:"2027-03-13T12:00:00+05:30",   /* countdown target (India time) */
   rsvpUrl:"https://script.google.com/macros/s/AKfycbxHjHC9QAhRrMAcdJo9IIXu4TJBbrBV5LS7zu5mAZIZg9Ou5XN0WVy-7mtk7J5-3ec/exec",
@@ -226,6 +233,14 @@ $('soc').href=C.social||'#';$('cp').onclick=()=>navigator.clipboard&&navigator.c
 $('frame').firstElementChild.innerHTML=C.couplePhoto?`<img src="${C.couplePhoto}" alt="${C.groom} and ${C.bride}">`:C.groom[0]+' ✦ '+C.bride[0];
 function lanterns(h,n){for(let i=0;i<n;i++){const d=document.createElement('i');d.className='lan';d.style.cssText=`left:${i*100/n+Math.random()*6|0}%;top:${15+Math.random()*55|0}%;--s:${(.6+Math.random()*.8).toFixed(2)};animation-delay:-${(Math.random()*6).toFixed(1)}s`;d.dataset.speed=(Math.random()*.7-.35).toFixed(2);h.append(d)}}
 lanterns($('lans1'),7);lanterns($('lans2'),9);
+/* Background music: browsers only allow sound after a tap, so it starts on the first tap/key press, with a fade-in */
+const au=$('bgm'),mb=$('mus');let off=false,fd;au.src=C.music;au.onerror=()=>mb.hidden=true;
+function fade(to,ms){clearInterval(fd);const f=au.volume,t=Date.now();fd=setInterval(()=>{const k=Math.min(1,(Date.now()-t)/ms);au.volume=f+(to-f)*k;if(k===1){clearInterval(fd);if(!to)au.pause()}},60)}
+function play(){au.volume=0;const p=au.play();p&&p.then(()=>{fade(C.musicVolume,2000);mb.classList.add('on')}).catch(()=>{})}
+function stop(){fade(0,700);mb.classList.remove('on')}
+mb.onclick=()=>{if(au.paused){off=false;play()}else{off=true;stop()}};
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,e=>{if(C.musicAutostart&&!off&&au.paused&&!(e.target.closest&&e.target.closest('#mus')))play()},{once:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!au.paused){au.pause()}else if(!document.hidden&&mb.classList.contains('on')&&au.paused)au.play().catch(()=>{})});
 /* Countdown */
 const T=new Date(C.date).getTime();
 function cd(){let s=Math.max(0,(T-Date.now())/1000|0);[['d',86400],['h',3600],['m',60],['s',1]].forEach(([k,u])=>{$('c'+k).textContent=String(s/u|0).padStart(2,'0');s%=u})}cd();setInterval(cd,1000);
@@ -247,14 +262,17 @@ let fam=null;const st=(m,k='')=>{$('st').textContent=m;$('st').className=k};
 function show(f){fam=f;$('fn').textContent=f.name;$('gc').innerHTML=Array.from({length:f.maxGuests},(_,i)=>`<option>${i+1}</option>`).join('');$('fp').hidden=false;st('Invitation verified. Please complete your RSVP.','ok')}
 $('vf').onclick=()=>{const code=$('code').value.trim();if(!code)return st('Please enter your family invitation code.','err');
   if(!C.rsvpUrl)return show({name:'Guest',maxGuests:6});
-  st('Checking your invitation…');const cb='cb'+Math.random().toString(36).slice(2),s=document.createElement('script'),u=new URL(C.rsvpUrl);
-  u.searchParams.set('action','verify');u.searchParams.set('code',code);u.searchParams.set('callback',cb);
+  st('Checking your invitation…');
+  const handle=r=>{if(!r||!r.ok){fam=null;$('fp').hidden=true;return st((r&&r.message)||'We couldn’t find that code. Please check it and try again.','err')}show(r.family)};
   const bad=()=>st('We couldn’t verify your invitation right now. Please try again.','err');
-  const tm=setTimeout(()=>{end();bad()},12000);function end(){delete window[cb];s.remove();clearTimeout(tm)}
-  window[cb]=r=>{end();if(!r.ok){fam=null;$('fp').hidden=true;return st(r.message||'We couldn’t find that code. Please check it and try again.','err')}show(r.family)};
-  s.onerror=()=>{end();bad()};s.src=u.toString();document.body.append(s)};
+  const u=new URL(C.rsvpUrl);u.searchParams.set('action','verify');u.searchParams.set('code',code);
+  const jsonp=()=>{const cb='cb'+Math.random().toString(36).slice(2),s=document.createElement('script'),v=new URL(u);v.searchParams.set('callback',cb);
+    const tm=setTimeout(()=>{end();bad()},12000);function end(){delete window[cb];s.remove();clearTimeout(tm)}
+    window[cb]=r=>{end();handle(r)};s.onerror=()=>{end();bad()};s.src=v.toString();document.body.append(s)};
+  /* Try a normal request first; fall back to the older script-tag method if the browser blocks it */
+  fetch(u.toString()).then(x=>x.json()).then(handle).catch(jsonp)};
 Q('[name=att]').forEach(r=>r.onchange=()=>{const y=Q('[name=att]:checked')[0].value==='Joyfully accepts';$('gw').hidden=!y;Q('[name=ev]').forEach(c=>{c.disabled=!y;if(!y)c.checked=false})});
-$('fm').onsubmit=e=>{e.preventDefault();if(!fam)return st('Please verify your invitation code first.','err');
+$('fm').onsubmit=e=>{e.preventDefault();if(!fam)return $('vf').click();
   const a=Q('[name=att]:checked')[0];if(!a)return st('Please select whether your family can attend.','err');
   const y=a.value==='Joyfully accepts',n=y?+$('gc').value:0;if(n>fam.maxGuests)return st('The guest count exceeds your invitation limit.','err');
   const b=$('send');b.disabled=true;st('Sending your RSVP…');
